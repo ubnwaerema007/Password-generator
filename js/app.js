@@ -4,10 +4,10 @@ const leftDisplay = document.getElementById('leftDisplay');
 const rightDisplay = document.getElementById('rightDisplay');
 const copyMsg = document.getElementById('copyMsg');
 
-let stringsCharacter = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+let stringsCharacter = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789~`!$%^&*()_-+={[}],|:;<>./?@#';
 
 const generatePassword = (length) => {
-  if (length < 6) {
+  if (!Number.isInteger(length) || length < 6) {
     alert('Strong password length must be greater than 5');
     return;
   }
