@@ -4,18 +4,18 @@ const leftDisplay = document.getElementById('leftDisplay');
 const rightDisplay = document.getElementById('rightDisplay');
 const copyMsg = document.getElementById('copyMsg');
 
-let strings = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+let strings = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 
-const generatePassword = (n) => {
-  if (n < 6) {
-    alert('Number should be greater than 5');
+const generatePassword = (length) => {
+  if (length < 6) {
+    alert('Strong password length must be greater than 5');
     return;
   }
 
   let password1 = '';
   let password2 = '';
 
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < length; i++) {
     let index1 = Math.floor(Math.random() * strings.length);
     let index2 = Math.floor(Math.random() * strings.length);
 
@@ -34,7 +34,7 @@ const copyPassword = async(display) => {
   
   setTimeout(() => {
     copyMsg.textContent = 'Click to copy password!';
-  }, 2000);
+  }, 1000);
 }
 
 generateBtn.addEventListener('click', () => generatePassword(numInput.value));
